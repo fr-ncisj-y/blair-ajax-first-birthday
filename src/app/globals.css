@@ -1,26 +1,284 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --studio-bg: #ebe6da;
+  --card-paper: #faf8f2;
+  --ink-charcoal: oklch(0.24 0.014 125);
+  --ink-muted: oklch(0.42 0.018 122);
+  --gold-foil: oklch(0.67 0.118 85);
+  --sage-rule: oklch(0.75 0.018 120);
+  --leaf-moss: oklch(0.42 0.068 138);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--card-paper);
+  --color-foreground: var(--ink-charcoal);
+  --font-sans: var(--font-sans-clean), ui-sans-serif, system-ui, sans-serif;
+  --font-serif-display: var(--font-display-serif), Georgia, serif;
+  --font-script: var(--font-wild-script), cursive;
+  --font-hand: var(--font-handwriting), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: var(--card-paper);
+  color: var(--ink-charcoal);
+  overscroll-behavior: none;
+}
+
+@media (min-width: 640px) {
+  html,
+  body {
+    background-color: var(--studio-bg);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Watercolor cotton card surface */
+.cotton-card {
+  background-color: var(--card-paper);
+}
+
+@media (min-width: 640px) {
+  .cotton-card {
+    box-shadow:
+      0 2px 6px oklch(0.28 0.02 90 / 0.08),
+      0 20px 50px -12px oklch(0.24 0.025 90 / 0.24),
+      0 42px 80px -24px oklch(0.24 0.025 90 / 0.22);
+  }
+}
+
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+@keyframes leafSwayA {
+  0%,
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(3.4deg) translate3d(2px, 2px, 0);
+  }
+}
+
+@keyframes leafSwayB {
+  0%,
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-3.2deg) translate3d(-2px, 1.5px, 0);
+  }
+}
+
+@keyframes leafSwayC {
+  0%,
+  100% {
+    transform: rotate(-1deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(2.8deg) translate3d(1.5px, -2px, 0);
+  }
+}
+
+@keyframes leafSwayD {
+  0%,
+  100% {
+    transform: rotate(1deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-2.9deg) translate3d(-1.5px, -1.5px, 0);
+  }
+}
+
+@keyframes settleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes fadeSoft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tapHintHand {
+  0%,
+  100% {
+    transform: translateY(-3px) scale(1);
+  }
+  40% {
+    transform: translateY(4px) scale(0.92);
+  }
+  65% {
+    transform: translateY(-2px) scale(1);
+  }
+}
+
+@keyframes tapHintRing {
+  0%,
+  30% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  42% {
+    transform: scale(0.7);
+    opacity: 0.75;
+  }
+  85%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes animalGiraffe {
+  0%,
+  100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  45% {
+    transform: rotate(1.8deg) scaleY(1.022);
+  }
+  75% {
+    transform: rotate(-0.8deg) scaleY(1.008);
+  }
+}
+
+@keyframes animalElephant {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  35% {
+    transform: translate3d(1px, -2.5px, 0) rotate(-1.6deg) scale(1.024);
+  }
+  70% {
+    transform: translate3d(-1px, -1px, 0) rotate(1.4deg) scale(1.012);
+  }
+}
+
+@keyframes animalRhino {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scaleY(1);
+  }
+  40% {
+    transform: translate3d(-2px, -1.5px, 0) rotate(-1.8deg) scaleY(1.025);
+  }
+  75% {
+    transform: translate3d(0.5px, 0, 0) rotate(0.8deg) scaleY(1.01);
+  }
+}
+
+@keyframes animalLion {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(1.6deg) scale(1.025);
+  }
+}
+
+@keyframes animalZebra {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scaleY(1);
+  }
+  45% {
+    transform: translate3d(-1px, -2.5px, 0) rotate(-1.8deg) scaleY(1.02);
+  }
+  80% {
+    transform: translate3d(1px, -0.5px, 0) rotate(1deg) scaleY(1.005);
+  }
+}
+
+.animate-card-enter {
+  animation: settleIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-text-enter {
+  animation: settleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.animate-animals-enter {
+  animation: settleIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+.animate-foliage-enter {
+  animation: fadeSoft 1s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.animate-tap-hand {
+  animation: tapHintHand 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-tap-ring {
+  animation: tapHintRing 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.sway-a {
+  animation: leafSwayA 4.6s ease-in-out infinite;
+}
+
+.sway-b {
+  animation: leafSwayB 5.4s ease-in-out -1.4s infinite;
+}
+
+.sway-c {
+  animation: leafSwayC 6.1s ease-in-out -2.7s infinite;
+}
+
+.sway-d {
+  animation: leafSwayD 5s ease-in-out -0.8s infinite;
+}
+
+.animal-giraffe {
+  animation: animalGiraffe 5.2s ease-in-out infinite;
+}
+
+.animal-elephant {
+  animation: animalElephant 4.4s ease-in-out -0.9s infinite;
+}
+
+.animal-rhino {
+  animation: animalRhino 4.8s ease-in-out -2.1s infinite;
+}
+
+.animal-lion {
+  animation: animalLion 4.1s ease-in-out -1.5s infinite;
+}
+
+.animal-zebra {
+  animation: animalZebra 5.5s ease-in-out -0.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-enter,
+  .animate-text-enter,
+  .animate-animals-enter,
+  .animate-foliage-enter,
+  .animate-tap-hand,
+  .animate-tap-ring,
+  .sway-a,
+  .sway-b,
+  .sway-c,
+  .sway-d,
+  .animal-giraffe,
+  .animal-elephant,
+  .animal-rhino,
+  .animal-lion,
+  .animal-zebra {
+    animation: none;
+  }
 }

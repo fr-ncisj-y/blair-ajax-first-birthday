@@ -1,69 +1,64 @@
 import Image from "next/image";
+import { JungleExperience } from "@/components/JungleExperience";
+import { invitation } from "@/data/invitation";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="relative flex h-dvh w-full items-center justify-center overflow-hidden bg-[var(--card-paper)] sm:bg-[var(--studio-bg)]">
+      {/* Desktop-only full-screen blurred botanical backdrop behind the mobile card */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden overflow-hidden select-none sm:block"
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_45%,#faf7ee_0%,#e2ddd0_58%,#cfd5c7_100%)]" />
+        <div className="absolute -top-[12%] -left-[6%] w-[46vw] max-w-[680px] rotate-[128deg] opacity-65 blur-[42px] saturate-110">
+          <Image
+            src="/assets/leaf2.webp"
+            alt=""
+            width={784}
+            height={1000}
+            className="h-auto w-full object-contain"
+            sizes="50vw"
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="absolute -top-[10%] -right-[6%] w-[48vw] max-w-[700px] -rotate-[122deg] opacity-60 blur-[44px] saturate-110">
+          <Image
+            src="/assets/leaf1.webp"
+            alt=""
+            width={750}
+            height={1000}
+            className="h-auto w-full object-contain"
+            sizes="50vw"
+          />
         </div>
-      </main>
-    </div>
+        <div className="absolute -bottom-[16%] -left-[4%] w-[44vw] max-w-[640px] rotate-[24deg] opacity-60 blur-[44px] saturate-110">
+          <Image
+            src="/assets/leaf11.webp"
+            alt=""
+            width={769}
+            height={1000}
+            className="h-auto w-full object-contain"
+            sizes="45vw"
+          />
+        </div>
+        <div className="absolute -bottom-[14%] -right-[4%] w-[46vw] max-w-[660px] -rotate-[22deg] opacity-55 blur-[44px] saturate-110">
+          <Image
+            src="/assets/leaf6.webp"
+            alt=""
+            width={781}
+            height={1000}
+            className="h-auto w-full object-contain"
+            sizes="45vw"
+          />
+        </div>
+        <div className="absolute top-[22%] left-[22%] h-[40vh] w-[40vw] rounded-full bg-[oklch(0.78_0.08_85/0.22)] blur-[80px]" />
+        <div className="absolute inset-0 bg-[oklch(0.97_0.01_90/0.35)] backdrop-blur-[28px]" />
+      </div>
+
+      {/* Mobile full-screen view / Desktop centered mobile view */}
+      <div className="relative z-[10] flex h-full w-full items-center justify-center sm:p-6">
+        <JungleExperience config={invitation} />
+      </div>
+    </main>
   );
 }
