@@ -464,6 +464,31 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
   const clearedClusterCount = Object.keys(clearedClusters).length;
   const totalClusters = CLUSTER_ORDER.length;
 
+  // Keep mobile Safari status bar & bottom bar tinted to match the active scene
+  useEffect(() => {
+    const isLightInvitation =
+      phase === "entered" ||
+      (phase === "clearing" && clearedClusterCount >= totalClusters - 2);
+    const targetColor = isLightInvitation ? "#faf8f2" : "#293b26";
+
+    const meta = document.querySelector<HTMLMetaElement>(
+      'meta[name="theme-color"]'
+    );
+    if (meta) {
+      meta.content = targetColor;
+    }
+
+    if (window.innerWidth < 640) {
+      document.documentElement.style.backgroundColor = targetColor;
+      document.body.style.backgroundColor = targetColor;
+    }
+
+    return () => {
+      document.documentElement.style.backgroundColor = "";
+      document.body.style.backgroundColor = "";
+    };
+  }, [phase, clearedClusterCount, totalClusters]);
+
   useEffect(() => {
     if (phase === "clearing" && clearedClusterCount >= totalClusters) {
       finishTimerRef.current = window.setTimeout(() => {
@@ -601,7 +626,13 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
     phase === "clearing" || phase === "entered";
 
   return (
-    <div className="cotton-card relative h-full w-full overflow-hidden rounded-none [container-type:inline-size] sm:h-[min(92dvh,800px)] sm:w-[min(430px,90vw)] sm:rounded-[26px] sm:ring-1 sm:ring-[oklch(0.75_0.02_95/0.45)]">
+    <div
+      className={`cotton-card relative h-full w-full overflow-hidden rounded-none [container-type:inline-size] sm:h-[min(92dvh,800px)] sm:w-[min(430px,90vw)] sm:rounded-[26px] sm:ring-1 sm:ring-[oklch(0.75_0.02_95/0.45)] ${
+        isBushBlurred || (phase === "clearing" && clearedClusterCount < totalClusters - 1)
+          ? "bg-[var(--jungle-edge)] sm:bg-[var(--card-paper)]"
+          : ""
+      }`}
+    >
       {/* Background audio element */}
       <audio ref={audioRef} src={audioSrc} loop playsInline preload="auto" />
 

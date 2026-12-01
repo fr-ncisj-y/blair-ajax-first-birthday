@@ -32,12 +32,11 @@ const jost = Jost({
 
 export const metadata: Metadata = {
   title: "Wild One — Blair Ajax's 1st Birthday Invitation",
-  description:
-    "Please join us to celebrate Blair Ajax's 1st Birthday.",
+  description: "Please join us to celebrate Blair Ajax's 1st Birthday.",
   appleWebApp: {
     capable: true,
     title: "Wild One — Blair Ajax",
-    statusBarStyle: "default",
+    statusBarStyle: "black-translucent",
   },
   openGraph: {
     title: "Wild One — Blair Ajax's 1st Birthday",
@@ -50,7 +49,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#faf8f2",
+  themeColor: "#293b26",
   colorScheme: "light",
 };
 
@@ -60,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${cinzel.variable} ${windSong.variable} ${laBelleAurore.variable} ${jost.variable} h-full antialiased`}
     >
-      <body className="h-dvh w-full overflow-hidden font-sans">
+      <body className="min-h-full w-full overflow-hidden font-sans">
         {children}
       </body>
     </html>

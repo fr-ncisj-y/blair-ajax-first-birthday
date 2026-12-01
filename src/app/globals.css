@@ -2,6 +2,7 @@
 
 :root {
   --studio-bg: #ebe6da;
+  --jungle-edge: #293b26;
   --card-paper: #faf8f2;
   --ink-charcoal: oklch(0.24 0.014 125);
   --ink-muted: oklch(0.42 0.018 122);
@@ -11,7 +12,7 @@
 }
 
 @theme inline {
-  --color-background: var(--card-paper);
+  --color-background: var(--jungle-edge);
   --color-foreground: var(--ink-charcoal);
   --font-sans: var(--font-sans-clean), ui-sans-serif, system-ui, sans-serif;
   --font-serif-display: var(--font-display-serif), Georgia, serif;
@@ -21,9 +22,11 @@
 
 html,
 body {
-  background-color: var(--card-paper);
+  height: 100%;
+  background-color: var(--jungle-edge);
   color: var(--ink-charcoal);
   overscroll-behavior: none;
+  transition: background-color 0.6s ease-out;
 }
 
 @media (min-width: 640px) {
@@ -34,16 +37,18 @@ body {
 }
 
 /* Watercolor cotton card surface */
-.cotton-card {
-  background-color: var(--card-paper);
-}
-
-@media (min-width: 640px) {
+@layer components {
   .cotton-card {
-    box-shadow:
-      0 2px 6px oklch(0.28 0.02 90 / 0.08),
-      0 20px 50px -12px oklch(0.24 0.025 90 / 0.24),
-      0 42px 80px -24px oklch(0.24 0.025 90 / 0.22);
+    background-color: var(--card-paper);
+  }
+
+  @media (min-width: 640px) {
+    .cotton-card {
+      box-shadow:
+        0 2px 6px oklch(0.28 0.02 90 / 0.08),
+        0 20px 50px -12px oklch(0.24 0.025 90 / 0.24),
+        0 42px 80px -24px oklch(0.24 0.025 90 / 0.22);
+    }
   }
 }
 

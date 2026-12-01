@@ -4,7 +4,7 @@ import { invitation } from "@/data/invitation";
 
 export default function Home() {
   return (
-    <main className="relative flex h-dvh w-full items-center justify-center overflow-hidden bg-[var(--card-paper)] sm:bg-[var(--studio-bg)]">
+    <main className="fixed inset-0 flex w-full items-center justify-center overflow-hidden bg-[var(--jungle-edge)] sm:bg-[var(--studio-bg)]">
       {/* Desktop-only full-screen blurred botanical backdrop behind the mobile card */}
       <div
         aria-hidden="true"
