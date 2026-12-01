@@ -464,28 +464,40 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
   const clearedClusterCount = Object.keys(clearedClusters).length;
   const totalClusters = CLUSTER_ORDER.length;
 
-  // Keep mobile Safari status bar & bottom bar tinted to match the active scene
+  // Keep iOS Safari & Android Chrome status/address/navigation bars tinted to the active scene
   useEffect(() => {
     const isLightInvitation =
       phase === "entered" ||
       (phase === "clearing" && clearedClusterCount >= totalClusters - 2);
     const targetColor = isLightInvitation ? "#faf8f2" : "#293b26";
+    const targetScheme = isLightInvitation ? "light" : "dark";
 
-    const meta = document.querySelector<HTMLMetaElement>(
+    const themeMetas = document.querySelectorAll<HTMLMetaElement>(
       'meta[name="theme-color"]'
     );
-    if (meta) {
-      meta.content = targetColor;
+    themeMetas.forEach((meta) => {
+      meta.setAttribute("content", targetColor);
+    });
+
+    const msNavMeta = document.querySelector<HTMLMetaElement>(
+      'meta[name="msapplication-navbutton-color"]'
+    );
+    if (msNavMeta) {
+      msNavMeta.setAttribute("content", targetColor);
     }
 
     if (window.innerWidth < 640) {
       document.documentElement.style.backgroundColor = targetColor;
       document.body.style.backgroundColor = targetColor;
+      document.documentElement.style.colorScheme = targetScheme;
+    } else {
+      document.documentElement.style.colorScheme = "light";
     }
 
     return () => {
       document.documentElement.style.backgroundColor = "";
       document.body.style.backgroundColor = "";
+      document.documentElement.style.colorScheme = "";
     };
   }, [phase, clearedClusterCount, totalClusters]);
 

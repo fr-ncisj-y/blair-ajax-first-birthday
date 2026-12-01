@@ -38,6 +38,10 @@ export const metadata: Metadata = {
     title: "Wild One — Blair Ajax",
     statusBarStyle: "black-translucent",
   },
+  other: {
+    "mobile-web-app-capable": "yes",
+    "msapplication-navbutton-color": "#293b26",
+  },
   openGraph: {
     title: "Wild One — Blair Ajax's 1st Birthday",
     description: "Please join us to celebrate Blair Ajax turning one.",
@@ -50,7 +54,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: "#293b26",
-  colorScheme: "light",
+  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
