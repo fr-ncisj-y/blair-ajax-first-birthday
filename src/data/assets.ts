@@ -23,3 +23,8 @@ export const INVITATION_IMAGE_ASSETS = [
 ] as const;
 
 export const BG_MUSIC_SRC = "/audio/bg-music.mp3";
+
+export const EXPLORER_SPRITE_SHEETS = {
+  walk: "/assets/sprites/explorer-walk.png",
+  actions: "/assets/sprites/explorer-actions.png",
+} as const;

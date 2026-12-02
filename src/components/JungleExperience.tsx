@@ -2,8 +2,13 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { BG_MUSIC_SRC, INVITATION_IMAGE_ASSETS } from "@/data/assets";
+import {
+  BG_MUSIC_SRC,
+  EXPLORER_SPRITE_SHEETS,
+  INVITATION_IMAGE_ASSETS,
+} from "@/data/assets";
 import type { InvitationConfig } from "@/data/invitation";
+import { SafariAdventureGame } from "./game/SafariAdventureGame";
 import { InvitationCard } from "./InvitationCard";
 
 type ExperiencePhase =
@@ -385,6 +390,8 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
   >({});
   const [hasTappedLeaf, setHasTappedLeaf] = useState(false);
   const [hintVisible, setHintVisible] = useState(false);
+  const [isExploring, setIsExploring] = useState(false);
+  const [hasMountedGame, setHasMountedGame] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const blobUrlRef = useRef<string | null>(null);
@@ -514,6 +521,13 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
     }
   }, [phase, clearedClusterCount, totalClusters]);
 
+  // Quietly warm up explorer sprite sheets once the invitation is revealed
+  useEffect(() => {
+    if (phase !== "entered") return;
+    preloadImage(EXPLORER_SPRITE_SHEETS.walk);
+    preloadImage(EXPLORER_SPRITE_SHEETS.actions);
+  }, [phase]);
+
   function fadeInAudio(audio: HTMLAudioElement, targetVolume = 0.58) {
     if (fadeRafRef.current !== null) {
       cancelAnimationFrame(fadeRafRef.current);
@@ -639,7 +653,9 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
 
   return (
     <div
-      className={`cotton-card relative h-full w-full overflow-hidden rounded-none [container-type:inline-size] sm:h-[min(92dvh,800px)] sm:w-[min(430px,90vw)] sm:rounded-[26px] sm:ring-1 sm:ring-[oklch(0.75_0.02_95/0.45)] ${
+      className={`cotton-card relative h-full w-full overflow-hidden rounded-none [container-type:inline-size] transition-[width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:h-[min(92dvh,800px)] sm:rounded-[26px] sm:ring-1 sm:ring-[oklch(0.75_0.02_95/0.45)] ${
+        isExploring ? "sm:w-[min(760px,94vw)]" : "sm:w-[min(430px,90vw)]"
+      } ${
         isBushBlurred || (phase === "clearing" && clearedClusterCount < totalClusters - 1)
           ? "bg-[var(--jungle-edge)] sm:bg-[var(--card-paper)]"
           : ""
@@ -663,6 +679,11 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
         <InvitationCard
           config={config}
           revealed={phase === "clearing" || phase === "entered"}
+          canExplore={phase === "entered" && !isExploring}
+          onExploreMap={() => {
+            setHasMountedGame(true);
+            setIsExploring(true);
+          }}
         />
       </div>
 
@@ -752,11 +773,11 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
             >
               <div className="flex w-full max-w-[66cqw] flex-col items-center rounded-[20px] border border-white/25 bg-[oklch(0.22_0.025_138/0.32)] px-[5.5cqw] py-[5.2cqw] shadow-[0_20px_48px_-12px_rgba(10,18,10,0.5)] backdrop-blur-xl backdrop-saturate-150">
                 <h2 className="font-serif-display text-[3.8cqw] font-semibold tracking-[0.14em] text-[#f2de9b] uppercase drop-shadow-[0_1px_4px_rgba(10,18,10,0.4)]">
-                  Accept Your Mission
+                  Blair&apos;s First-Year Safari
                 </h2>
 
-                <p className="font-hand mt-[1.6cqw] text-[4.7cqw] leading-[1.22] text-[#faf8f2] drop-shadow-[0_1px_4px_rgba(10,18,10,0.45)]">
-                  Explorer, are you ready for an adventure?
+                <p className="font-hand mt-[1.6cqw] text-[4.5cqw] leading-[1.24] text-[#faf8f2] drop-shadow-[0_1px_4px_rgba(10,18,10,0.45)]">
+                  Ready to explore 12 months of wild milestones?
                 </p>
 
                 <div className="mt-[4.2cqw] flex min-h-[8.5cqw] w-full flex-col items-center justify-center">
@@ -781,7 +802,7 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
                       }}
                       className="cursor-pointer rounded-full border border-white/30 bg-white/20 px-[6.2cqw] py-[2.5cqw] text-[2.5cqw] font-medium tracking-[0.2em] text-[#faf8f2] uppercase shadow-[0_8px_24px_-6px_rgba(8,14,8,0.45)] backdrop-blur-md transition-[transform,background-color,border-color] duration-200 ease-out hover:scale-[1.03] hover:border-white/45 hover:bg-white/28 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/75"
                     >
-                      ACCEPT MISSION
+                      START SAFARI
                     </button>
                   )}
                 </div>
@@ -819,6 +840,24 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
               </p>
             </div>
           )}
+        </div>
+      )}
+
+      {/* 2D Jungle Adventure Map overlay */}
+      {hasMountedGame && (
+        <div
+          aria-hidden={!isExploring}
+          className={`absolute inset-0 z-[50] transition-[opacity,transform] duration-400 ease-out ${
+            isExploring
+              ? "pointer-events-auto scale-100 opacity-100"
+              : "pointer-events-none scale-[0.98] opacity-0"
+          }`}
+        >
+          <SafariAdventureGame
+            config={config}
+            isMuted={isMuted}
+            onExit={() => setIsExploring(false)}
+          />
         </div>
       )}
 
