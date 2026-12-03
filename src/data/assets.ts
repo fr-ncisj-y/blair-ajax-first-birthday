@@ -25,26 +25,26 @@ export const INVITATION_IMAGE_ASSETS = [
 export const BG_MUSIC_SRC = "/audio/bg-music.mp3";
 
 export const EXPLORER_SPRITE_SHEETS = {
-  walk: "/assets/sprites/explorer-walk.png",
-  actions: "/assets/sprites/explorer-actions.png",
-  safariCar: "/assets/sprites/explorer-safari-car.png",
-  safariCarParked: "/assets/sprites/safari-car-parked.png",
+  walk: "/assets/sprites/explorer-walk.webp",
+  actions: "/assets/sprites/explorer-actions.webp",
+  safariCar: "/assets/sprites/explorer-safari-car.webp",
+  safariCarParked: "/assets/sprites/safari-car-parked.webp",
   blairPortrait: "/assets/sprites/blair-portrait.webp",
   blairPortraitBlink: "/assets/sprites/blair-portrait-blink.webp",
 } as const;
 
 export const SAFARI_COMPANION_DOGS = {
   dog1: {
-    sleeping: "/assets/sprites/dogs/dog-1-sleeping.png",
-    wokeUp: "/assets/sprites/dogs/dog-1-woke-up.png",
-    playingCheerful: "/assets/sprites/dogs/dog-1-playing-cheerful.png",
-    walk: "/assets/sprites/dogs/dog-1-walk.png",
+    sleeping: "/assets/sprites/dogs/dog-1-sleeping.webp",
+    wokeUp: "/assets/sprites/dogs/dog-1-woke-up.webp",
+    playingCheerful: "/assets/sprites/dogs/dog-1-playing-cheerful.webp",
+    walk: "/assets/sprites/dogs/dog-1-walk.webp",
   },
   dog2: {
-    sleeping: "/assets/sprites/dogs/dog-2-sleeping.png",
-    wokeUp: "/assets/sprites/dogs/dog-2-woke-up.png",
-    playingCheerful: "/assets/sprites/dogs/dog-2-playing-cheerful.png",
-    walk: "/assets/sprites/dogs/dog-2-walk.png",
+    sleeping: "/assets/sprites/dogs/dog-2-sleeping.webp",
+    wokeUp: "/assets/sprites/dogs/dog-2-woke-up.webp",
+    playingCheerful: "/assets/sprites/dogs/dog-2-playing-cheerful.webp",
+    walk: "/assets/sprites/dogs/dog-2-walk.webp",
   },
 } as const;
 

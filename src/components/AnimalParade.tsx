@@ -13,7 +13,6 @@ export function AnimalParade() {
           alt="Watercolor baby giraffe"
           width={676}
           height={1000}
-          preload
           className="h-auto w-full object-contain"
           sizes="(max-width: 640px) 32vw, 200px"
         />
@@ -26,7 +25,6 @@ export function AnimalParade() {
           alt="Watercolor baby zebra"
           width={730}
           height={1000}
-          preload
           className="h-auto w-full object-contain"
           sizes="(max-width: 640px) 32vw, 200px"
         />
@@ -39,7 +37,6 @@ export function AnimalParade() {
           alt="Watercolor baby elephant"
           width={1000}
           height={786}
-          preload
           className="h-auto w-full object-contain"
           sizes="(max-width: 640px) 42vw, 250px"
         />
@@ -52,7 +49,6 @@ export function AnimalParade() {
           alt="Watercolor baby rhino"
           width={969}
           height={1000}
-          preload
           className="h-auto w-full object-contain"
           sizes="(max-width: 640px) 34vw, 210px"
         />
@@ -65,7 +61,6 @@ export function AnimalParade() {
           alt="Watercolor baby lion"
           width={774}
           height={1000}
-          preload
           className="h-auto w-full object-contain"
           sizes="(max-width: 640px) 32vw, 200px"
         />

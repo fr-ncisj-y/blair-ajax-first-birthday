@@ -320,7 +320,7 @@ function preloadImage(src: string): Promise<void> {
       settled = true;
       resolve();
     };
-    const timer = window.setTimeout(done, 8000);
+    const timer = window.setTimeout(done, 4500);
     img.onload = () => {
       window.clearTimeout(timer);
       if (typeof img.decode === "function") {
@@ -337,52 +337,16 @@ function preloadImage(src: string): Promise<void> {
   });
 }
 
-async function preloadAudioWithProgress(
-  src: string,
-  onProgress: (ratio: number) => void
-): Promise<string> {
-  try {
-    const response = await fetch(src);
-    if (!response.ok || !response.body) {
-      onProgress(1);
-      return src;
-    }
-
-    const contentLengthHeader = response.headers.get("content-length");
-    const totalBytes = contentLengthHeader
-      ? Number.parseInt(contentLengthHeader, 10)
-      : 0;
-    const reader = response.body.getReader();
-    const chunks: Uint8Array<ArrayBuffer>[] = [];
-    let receivedBytes = 0;
-
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (value) {
-        chunks.push(new Uint8Array(value));
-        receivedBytes += value.byteLength;
-        if (totalBytes > 0) {
-          onProgress(Math.min(1, receivedBytes / totalBytes));
-        }
-      }
-    }
-
-    onProgress(1);
-    const blob = new Blob(chunks, {
-      type: response.headers.get("content-type") ?? "audio/mpeg",
-    });
-    return URL.createObjectURL(blob);
-  } catch {
-    onProgress(1);
-    return src;
-  }
-}
+const COVER_LEAF_ASSETS = INVITATION_IMAGE_ASSETS.filter((src) =>
+  src.includes("/leaf")
+);
+const PARADE_ANIMAL_ASSETS = INVITATION_IMAGE_ASSETS.filter(
+  (src) => !src.includes("/leaf")
+);
 
 export function JungleExperience({ config }: { config: InvitationConfig }) {
   const [phase, setPhase] = useState<ExperiencePhase>("loading");
   const [progress, setProgress] = useState(0);
-  const [audioSrc, setAudioSrc] = useState<string>(BG_MUSIC_SRC);
   const [isMuted, setIsMuted] = useState(false);
   const [clearedClusters, setClearedClusters] = useState<
     Record<string, ClearedCluster>
@@ -391,7 +355,6 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
   const [hintVisible, setHintVisible] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const blobUrlRef = useRef<string | null>(null);
   const fadeRafRef = useRef<number | null>(null);
   const unlockTimerRef = useRef<number | null>(null);
   const finishTimerRef = useRef<number | null>(null);
@@ -399,53 +362,37 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
 
   useEffect(() => {
     let cancelled = false;
-    let imageProgress = 0;
-    let audioProgress = 0;
-
-    const updateTotalProgress = () => {
-      if (cancelled) return;
-      const pct = Math.round((imageProgress * 0.45 + audioProgress * 0.55) * 100);
-      setProgress((prev) => Math.max(prev, Math.min(100, pct)));
-    };
-
     let loadedImages = 0;
-    const totalImages = INVITATION_IMAGE_ASSETS.length;
+    const totalImages = COVER_LEAF_ASSETS.length;
 
-    const imagesAndFontsPromise = Promise.all([
-      Promise.all(
-        INVITATION_IMAGE_ASSETS.map((src) =>
-          preloadImage(src).then(() => {
-            loadedImages += 1;
-            imageProgress = loadedImages / totalImages;
-            updateTotalProgress();
-          })
-        )
-      ),
+    const coverImagesPromise = Promise.all(
+      COVER_LEAF_ASSETS.map((src) =>
+        preloadImage(src).then(() => {
+          if (cancelled) return;
+          loadedImages += 1;
+          const pct = Math.round((loadedImages / totalImages) * 95);
+          setProgress((prev) => Math.max(prev, Math.min(95, pct)));
+        })
+      )
+    );
+
+    const fontTimeoutPromise = Promise.race([
       document.fonts?.ready.catch(() => {}) ?? Promise.resolve(),
+      new Promise<void>((resolve) => window.setTimeout(resolve, 450)),
     ]);
 
-    const audioPromise = preloadAudioWithProgress(BG_MUSIC_SRC, (ratio) => {
-      audioProgress = ratio;
-      updateTotalProgress();
-    });
-
-    Promise.all([imagesAndFontsPromise, audioPromise]).then(([, resolvedSrc]) => {
-      if (cancelled) {
-        if (resolvedSrc.startsWith("blob:")) {
-          URL.revokeObjectURL(resolvedSrc);
-        }
-        return;
-      }
-      if (resolvedSrc.startsWith("blob:")) {
-        blobUrlRef.current = resolvedSrc;
-      }
-      setAudioSrc(resolvedSrc);
+    Promise.all([coverImagesPromise, fontTimeoutPromise]).then(() => {
+      if (cancelled) return;
       setProgress(100);
       window.setTimeout(() => {
         if (!cancelled) {
           setPhase("ready");
         }
-      }, 220);
+      }, 120);
+      // Warm hidden animal parade assets cleanly in the background
+      for (const src of PARADE_ANIMAL_ASSETS) {
+        preloadImage(src);
+      }
     });
 
     return () => {
@@ -458,9 +405,6 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
       }
       if (finishTimerRef.current !== null) {
         clearTimeout(finishTimerRef.current);
-      }
-      if (blobUrlRef.current) {
-        URL.revokeObjectURL(blobUrlRef.current);
       }
     };
   }, []);
@@ -518,9 +462,12 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
     }
   }, [phase, clearedClusterCount, totalClusters]);
 
-  // Quietly warm up explorer sprite sheets once the invitation is revealed
+  // Quietly warm up explorer arrival assets once the invitation is revealed
   useEffect(() => {
     if (phase !== "entered") return;
+    preloadImage(EXPLORER_SPRITE_SHEETS.safariCar);
+    preloadImage(EXPLORER_SPRITE_SHEETS.safariCarParked);
+    preloadImage(EXPLORER_SPRITE_SHEETS.blairPortrait);
     preloadImage(EXPLORER_SPRITE_SHEETS.walk);
     preloadImage(EXPLORER_SPRITE_SHEETS.actions);
   }, [phase]);
@@ -656,8 +603,14 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
           : ""
       }`}
     >
-      {/* Background audio element */}
-      <audio ref={audioRef} src={audioSrc} loop playsInline preload="auto" />
+      {/* Background audio element (streams lazily on interaction) */}
+      <audio
+        ref={audioRef}
+        src={BG_MUSIC_SRC}
+        loop
+        playsInline
+        preload="metadata"
+      />
 
       {/* Invitation card revealed underneath as jungle clusters are tapped away */}
       <div

@@ -781,23 +781,25 @@ function buildPlainTerrain(
     targetCtx: CanvasRenderingContext2D,
     pattern: CanvasPattern | null,
     drawMask: (expand: number) => void,
-    edgeAlpha = 0.28,
-    blurPx = 10
+    edgeAlpha = 0.28
   ) => {
     if (!lctx || !pattern) return;
+    // Fast stepped alpha skirt without expensive full-world CPU blur()
     lctx.clearRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
     lctx.save();
-    lctx.filter = `blur(${blurPx + 6}px)`;
-    drawMask(12);
+    lctx.globalAlpha = 0.55;
+    drawMask(10);
     lctx.restore();
     targetCtx.save();
-    targetCtx.globalAlpha = edgeAlpha;
+    targetCtx.globalAlpha = edgeAlpha * 0.85;
     targetCtx.drawImage(layerCanvas, 0, 0);
     targetCtx.restore();
 
     lctx.clearRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
     lctx.save();
-    lctx.filter = `blur(${blurPx}px)`;
+    lctx.globalAlpha = 0.45;
+    drawMask(5);
+    lctx.globalAlpha = 1;
     drawMask(0);
     lctx.restore();
     lctx.globalCompositeOperation = "source-in";
@@ -810,7 +812,7 @@ function buildPlainTerrain(
   const paintFeatheredDirt = (
     targetCtx: CanvasRenderingContext2D,
     drawMask: (expand: number) => void
-  ) => paintFeatheredPattern(targetCtx, dirtPattern, drawMask, 0.28, 10);
+  ) => paintFeatheredPattern(targetCtx, dirtPattern, drawMask, 0.28);
 
   const drawPathGrassPatches = (plateauOnly: boolean, xMin?: number, xMax?: number) => {
     if (!grassLayerPattern || !lctx) return;
@@ -855,8 +857,7 @@ function buildPlainTerrain(
           lctx.restore();
         }
       },
-      0.16,
-      6
+      0.16
     );
   };
 
@@ -1118,10 +1119,7 @@ function buildPlainTerrain(
 
     if (lctx && waterPattern) {
       lctx.clearRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
-      lctx.save();
-      lctx.filter = "blur(4px)";
       strokePts(lctx, RIVER_HALF_WIDTH * 2, "#000");
-      lctx.restore();
       lctx.globalCompositeOperation = "source-in";
       lctx.fillStyle = waterPattern;
       lctx.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
@@ -1765,17 +1763,22 @@ export function PlainSafariMap() {
   const joystickVecRef = useRef({ x: 0, y: 0, active: false });
   const joystickPointerIdRef = useRef<number | null>(null);
   const joystickOriginRef = useRef({ x: 0, y: 0 });
+  const canvasDragOriginRef = useRef<{
+    pointerId: number;
+    boardId: number | null;
+    dragStarted: boolean;
+  } | null>(null);
 
   useEffect(() => {
     activeMemoryRef.current = activeMemory;
-    if (activeMemory !== null && joystickVecRef.current.active) {
+    if (activeMemory !== null) {
       joystickVecRef.current = { x: 0, y: 0, active: false };
       joystickPointerIdRef.current = null;
+      canvasDragOriginRef.current = null;
     }
   }, [activeMemory]);
 
   const keysRef = useRef<Record<string, boolean>>({});
-  const tapTargetRef = useRef<{ x: number; y: number } | null>(null);
   const dialogueIndexRef = useRef(0);
   const lastDialogueAdvanceAtRef = useRef(0);
 
@@ -1876,9 +1879,9 @@ export function PlainSafariMap() {
           const dx = stateRef.current.playerX - board.x;
           const dy = stateRef.current.playerY - board.y;
           if (dx * dx + dy * dy < 165 * 165) {
-            tapTargetRef.current = null;
             joystickVecRef.current = { x: 0, y: 0, active: false };
             joystickPointerIdRef.current = null;
+            canvasDragOriginRef.current = null;
             setJoystickUi({ active: false, dx: 0, dy: 0 });
             setActiveMemory(board.id);
             return;
@@ -1886,13 +1889,6 @@ export function PlainSafariMap() {
         }
       }
       keysRef.current[k] = true;
-      if (
-        ["arrowup", "arrowdown", "arrowleft", "arrowright", "w", "a", "s", "d"].includes(
-          k
-        )
-      ) {
-        tapTargetRef.current = null;
-      }
     };
     const onKeyUp = (e: KeyboardEvent) => {
       keysRef.current[e.key.toLowerCase()] = false;
@@ -1950,6 +1946,9 @@ export function PlainSafariMap() {
       loadImg(EXPLORER_SPRITE_SHEETS.safariCarParked),
       loadImg(EXPLORER_SPRITE_SHEETS.walk),
       loadImg(EXPLORER_SPRITE_SHEETS.actions),
+      loadImg(EXPLORER_SPRITE_SHEETS.blairPortrait),
+      loadImg(EXPLORER_SPRITE_SHEETS.blairPortraitBlink),
+      loadImg(SAFARI_UI_ASSETS.woodenDialogueBoard),
       loadImg(SAFARI_TERRAIN_TEXTURES.grass),
       loadImg(SAFARI_TERRAIN_TEXTURES.dirt),
       loadImg(SAFARI_TERRAIN_TEXTURES.water),
@@ -1994,6 +1993,9 @@ export function PlainSafariMap() {
         parkedCarImg,
         walkSheet,
         actionsSheet,
+        ,
+        ,
+        ,
         grassImg,
         dirtImg,
         waterImg,
@@ -2148,9 +2150,9 @@ export function PlainSafariMap() {
         }
 
         const rect = container.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const viewW = Math.max(1, Math.floor(rect.width));
         const viewH = Math.max(1, Math.floor(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, viewW < 640 ? 1.5 : 2);
 
         if (
           canvas.width !== Math.floor(viewW * dpr) ||
@@ -2246,18 +2248,6 @@ export function PlainSafariMap() {
           if (ix === 0 && iy === 0 && joystickVecRef.current.active) {
             ix = joystickVecRef.current.x;
             iy = joystickVecRef.current.y;
-          }
-
-          if (ix === 0 && iy === 0 && tapTargetRef.current) {
-            const dx = tapTargetRef.current.x - st.playerX;
-            const dy = tapTargetRef.current.y - st.playerY;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 10) {
-              tapTargetRef.current = null;
-            } else {
-              ix = dx / dist;
-              iy = dy / dist;
-            }
           }
 
           const mag = Math.hypot(ix, iy);
@@ -3624,7 +3614,59 @@ export function PlainSafariMap() {
     return null;
   };
 
+  const updateJoystickFromClient = (clientX: number, clientY: number) => {
+    const rawDx = clientX - joystickOriginRef.current.x;
+    const rawDy = clientY - joystickOriginRef.current.y;
+    const rangeRadius = 64;
+    const knobMaxRadius = 38;
+    const dist = Math.hypot(rawDx, rawDy);
+    const clampedRange = Math.min(dist, rangeRadius);
+    const angle = Math.atan2(rawDy, rawDx);
+    const nx = dist > 0 ? Math.cos(angle) : 0;
+    const ny = dist > 0 ? Math.sin(angle) : 0;
+    const knobDist = (clampedRange / rangeRadius) * knobMaxRadius;
+    const knobDx = nx * knobDist;
+    const knobDy = ny * knobDist;
+
+    if (clampedRange < 5) {
+      joystickVecRef.current = { x: 0, y: 0, active: false };
+    } else {
+      joystickVecRef.current = {
+        x: (nx * clampedRange) / rangeRadius,
+        y: (ny * clampedRange) / rangeRadius,
+        active: true,
+      };
+    }
+    setJoystickUi({ active: true, dx: knobDx, dy: knobDy });
+  };
+
+  const resetControllerState = () => {
+    joystickPointerIdRef.current = null;
+    canvasDragOriginRef.current = null;
+    joystickVecRef.current = { x: 0, y: 0, active: false };
+    setJoystickUi({ active: false, dx: 0, dy: 0 });
+  };
+
   const handleCanvasPointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (
+      canvasDragOriginRef.current &&
+      canvasDragOriginRef.current.pointerId === e.pointerId
+    ) {
+      if (stateRef.current.phase !== "exploring" || activeMemoryRef.current !== null) {
+        resetControllerState();
+        return;
+      }
+      const dist = Math.hypot(
+        e.clientX - joystickOriginRef.current.x,
+        e.clientY - joystickOriginRef.current.y
+      );
+      if (dist >= 6) {
+        canvasDragOriginRef.current.dragStarted = true;
+      }
+      updateJoystickFromClient(e.clientX, e.clientY);
+      return;
+    }
+
     if (stateRef.current.phase !== "exploring" || activeMemoryRef.current !== null) {
       if (hoveringInfoBoardRef.current !== null) {
         hoveringInfoBoardRef.current = null;
@@ -3657,54 +3699,41 @@ export function PlainSafariMap() {
     const wy = camTop + clickY;
 
     const hitBoard = getHoveredBoard(wx, wy);
-    if (hitBoard !== null) {
-      tapTargetRef.current = null;
-      joystickVecRef.current = { x: 0, y: 0, active: false };
-      joystickPointerIdRef.current = null;
-      setJoystickUi({ active: false, dx: 0, dy: 0 });
-      setActiveMemory(hitBoard);
-      return;
-    }
-
-    tapTargetRef.current = {
-      x: Math.max(70, Math.min(WORLD_WIDTH - 70, wx)),
-      y: Math.max(90, Math.min(WORLD_HEIGHT - 60, wy)),
+    e.currentTarget.setPointerCapture(e.pointerId);
+    joystickPointerIdRef.current = e.pointerId;
+    joystickOriginRef.current = { x: e.clientX, y: e.clientY };
+    canvasDragOriginRef.current = {
+      pointerId: e.pointerId,
+      boardId: hitBoard,
+      dragStarted: false,
     };
+    setJoystickUi({ active: true, dx: 0, dy: 0 });
   };
 
-  const updateJoystickFromClient = (clientX: number, clientY: number) => {
-    const rawDx = clientX - joystickOriginRef.current.x;
-    const rawDy = clientY - joystickOriginRef.current.y;
-    const maxRadius = 38;
-    const dist = Math.hypot(rawDx, rawDy);
-    const clamped = Math.min(dist, maxRadius);
-    const angle = Math.atan2(rawDy, rawDx);
-    const dx = dist > 0 ? Math.cos(angle) * clamped : 0;
-    const dy = dist > 0 ? Math.sin(angle) * clamped : 0;
-
-    if (clamped < 4) {
-      joystickVecRef.current = { x: 0, y: 0, active: false };
-    } else {
-      joystickVecRef.current = {
-        x: dx / maxRadius,
-        y: dy / maxRadius,
-        active: true,
-      };
+  const handleCanvasPointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const drag = canvasDragOriginRef.current;
+    if (!drag || drag.pointerId !== e.pointerId) return;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
     }
-    setJoystickUi({ active: true, dx, dy });
+    const tappedBoard = !drag.dragStarted ? drag.boardId : null;
+    resetControllerState();
+    if (tappedBoard !== null) {
+      setActiveMemory(tappedBoard);
+    }
   };
 
   const handleJoystickDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (phase !== "exploring" || activeMemory !== null) return;
     e.stopPropagation();
     e.currentTarget.setPointerCapture(e.pointerId);
+    canvasDragOriginRef.current = null;
     joystickPointerIdRef.current = e.pointerId;
     const rect = e.currentTarget.getBoundingClientRect();
     joystickOriginRef.current = {
       x: rect.left + rect.width / 2,
       y: rect.top + rect.height / 2,
     };
-    tapTargetRef.current = null;
     updateJoystickFromClient(e.clientX, e.clientY);
   };
 
@@ -3720,9 +3749,7 @@ export function PlainSafariMap() {
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
-    joystickPointerIdRef.current = null;
-    joystickVecRef.current = { x: 0, y: 0, active: false };
-    setJoystickUi({ active: false, dx: 0, dy: 0 });
+    resetControllerState();
   };
 
   const currentMemory =
@@ -3746,6 +3773,9 @@ export function PlainSafariMap() {
         ref={canvasRef}
         onPointerMove={handleCanvasPointerMove}
         onPointerDown={handleCanvasPointerDown}
+        onPointerUp={handleCanvasPointerUp}
+        onPointerCancel={handleCanvasPointerUp}
+        onLostPointerCapture={handleCanvasPointerUp}
         className={`block h-full w-full touch-none transition-[filter,transform] duration-500 ease-out ${
           hoveringInfoBoard ? "cursor-pointer" : "cursor-default"
         } ${

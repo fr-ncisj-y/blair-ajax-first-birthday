@@ -17,6 +17,7 @@ export default function Home() {
             alt=""
             width={784}
             height={1000}
+            loading="lazy"
             className="h-auto w-full object-contain"
             sizes="50vw"
           />
@@ -27,6 +28,7 @@ export default function Home() {
             alt=""
             width={750}
             height={1000}
+            loading="lazy"
             className="h-auto w-full object-contain"
             sizes="50vw"
           />
@@ -37,6 +39,7 @@ export default function Home() {
             alt=""
             width={769}
             height={1000}
+            loading="lazy"
             className="h-auto w-full object-contain"
             sizes="45vw"
           />
@@ -47,6 +50,7 @@ export default function Home() {
             alt=""
             width={781}
             height={1000}
+            loading="lazy"
             className="h-auto w-full object-contain"
             sizes="45vw"
           />
