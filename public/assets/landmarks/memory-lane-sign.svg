@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <ellipse cx="90" cy="158" rx="34" ry="10" fill="rgba(24,36,14,0.28)"/>
+  <rect x="82" y="54" width="16" height="106" rx="5" fill="#7c522d" stroke="#3c2613" stroke-width="3"/>
+  <ellipse cx="90" cy="54" rx="8" ry="3.5" fill="#aa7848" stroke="#3c2613" stroke-width="2.5"/>
+  <path d="M22,36 L146,36 L162,64 L146,92 L22,92 Z" fill="#c9985e" stroke="#3c2613" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M28,42 L142,42 L154,64 L142,86 L28,86 Z" fill="#d9ab71"/>
+  <circle cx="36" cy="50" r="3" fill="#5b3d22"/>
+  <circle cx="36" cy="78" r="3" fill="#5b3d22"/>
+  <text x="89" y="59" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#3b2511" text-anchor="middle" letter-spacing="0.8">MEMORY</text>
+  <text x="89" y="77" font-family="Georgia, serif" font-size="13.5" font-weight="bold" fill="#3b2511" text-anchor="middle" letter-spacing="1">LANE 1</text>
+</svg>

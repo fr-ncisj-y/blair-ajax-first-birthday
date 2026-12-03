@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <!-- Low organic wide boulder -->
+  <path d="M18,98 L30,58 L76,34 L146,32 L206,52 L222,88 L206,124 L148,142 L68,140 L26,122 Z" fill="#5e5c59"/>
+  <path d="M24,88 L32,58 L76,34 L146,32 L204,52 L212,78 L166,98 L98,104 L42,96 Z" fill="#9f9d99"/>
+  <path d="M18,98 L24,88 L98,104 L134,102 L126,140 L68,140 L26,122 Z" fill="#7b7975"/>
+  <path d="M134,102 L166,98 L212,78 L222,88 L206,124 L148,142 L126,140 Z" fill="#5b5956"/>
+  <!-- Tapered ridge bevel -->
+  <path d="M26,88 L98,101 L166,95 L210,77 L212,81 L167,100 L98,106 L24,92 Z" fill="#c7c5c0"/>
+  <path d="M114,52 L142,72 L134,100 L130,98 L137,73 L112,55 Z" fill="#74726f"/>
+</svg>

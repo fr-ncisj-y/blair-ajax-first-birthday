@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180">
+  <!-- Organic rounded chiseled boulder -->
+  <path d="M22,82 L34,46 L88,30 L166,34 L196,62 L192,116 L154,150 L82,154 L36,134 Z" fill="#5e5c59"/>
+  <path d="M22,82 L34,46 L88,30 L166,34 L192,62 L166,88 L98,94 L42,88 Z" fill="#9a9894"/>
+  <path d="M34,46 L88,30 L166,34 L182,54 L148,74 L86,78 L46,68 Z" fill="#a6a4a0"/>
+  <path d="M22,82 L42,88 L98,94 L94,154 L36,134 Z" fill="#7c7a76"/>
+  <path d="M98,94 L166,88 L196,62 L192,116 L154,150 L94,154 Z" fill="#63615e"/>
+  <path d="M138,90 L162,88 L156,144 L132,148 Z" fill="#4f4d4a"/>
+  <!-- Crisp tapered highlight bevels -->
+  <path d="M38,83 L98,91 L164,84 L190,62 L192,66 L166,90 L98,97 L40,89 Z" fill="#c7c5c0"/>
+  <path d="M95,94 L100,94 L96,148 L92,148 Z" fill="#b3b1ac"/>
+  <path d="M110,48 L138,56 L156,46 L140,60 L108,52 Z" fill="#777572"/>
+</svg>

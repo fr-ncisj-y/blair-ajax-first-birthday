@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 190">
+  <!-- Craggy triangular rock outcrop -->
+  <path d="M22,148 L44,74 L98,28 L166,68 L190,136 L146,164 L56,164 Z" fill="#5a5855"/>
+  <path d="M44,74 L98,28 L132,68 L108,106 L58,102 Z" fill="#a2a09c"/>
+  <path d="M22,148 L44,74 L58,102 L108,106 L96,164 L56,164 Z" fill="#7d7b77"/>
+  <path d="M108,106 L132,68 L166,68 L190,136 L146,164 L96,164 Z" fill="#615f5c"/>
+  <path d="M132,68 L166,68 L184,132 L146,148 Z" fill="#706e6b"/>
+  <path d="M96,30 L134,68 L110,106 L98,160 L94,160 L106,106 L130,68 L94,32 Z" fill="#c7c5c0"/>
+  <path d="M62,118 L74,148 L69,150 L59,120 Z" fill="#4f4d4a"/>
+</svg>

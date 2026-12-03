@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { InvitationConfig } from "@/data/invitation";
 import { AnimalParade } from "./AnimalParade";
 import { FoliageLayer } from "./FoliageLayer";
@@ -7,14 +8,12 @@ interface InvitationCardProps {
   config: InvitationConfig;
   revealed?: boolean;
   canExplore?: boolean;
-  onExploreMap?: () => void;
 }
 
 export function InvitationCard({
   config,
   revealed = true,
   canExplore = false,
-  onExploreMap,
 }: InvitationCardProps) {
   return (
     <article
@@ -191,33 +190,31 @@ export function InvitationCard({
         </p>
 
         {/* Explore 2D Safari Map CTA directly below venue */}
-        {onExploreMap && (
-          <button
-            type="button"
-            disabled={!canExplore}
-            onClick={onExploreMap}
-            className={`mt-[3.2cqw] inline-flex items-center gap-[1.6cqw] rounded-full border border-[var(--sage-rule)]/80 bg-[oklch(0.985_0.008_90/0.9)] px-[4.4cqw] py-[1.6cqw] text-[2.3cqw] font-medium tracking-[0.16em] text-[var(--ink-charcoal)] uppercase shadow-[0_6px_18px_-6px_rgba(40,54,32,0.18)] backdrop-blur-xs transition-[transform,opacity,background-color,border-color] duration-300 ease-out hover:scale-[1.03] hover:border-[var(--gold-foil)] hover:bg-[#faf7ec] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--leaf-moss)] ${
-              canExplore
-                ? "cursor-pointer opacity-100"
-                : "pointer-events-none opacity-0"
-            }`}
+        <Link
+          href="/map"
+          tabIndex={canExplore ? undefined : -1}
+          aria-hidden={!canExplore}
+          className={`mt-[3.2cqw] inline-flex items-center gap-[1.6cqw] rounded-full border border-[var(--sage-rule)]/80 bg-[oklch(0.985_0.008_90/0.9)] px-[4.4cqw] py-[1.6cqw] text-[2.3cqw] font-medium tracking-[0.16em] text-[var(--ink-charcoal)] uppercase shadow-[0_6px_18px_-6px_rgba(40,54,32,0.18)] backdrop-blur-xs transition-[transform,opacity,background-color,border-color] duration-300 ease-out hover:scale-[1.03] hover:border-[var(--gold-foil)] hover:bg-[#faf7ec] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--leaf-moss)] ${
+            canExplore
+              ? "cursor-pointer opacity-100"
+              : "pointer-events-none opacity-0"
+          }`}
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="h-[3.2cqw] w-[3.2cqw] text-[var(--leaf-moss)]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              className="h-[3.2cqw] w-[3.2cqw] text-[var(--leaf-moss)]"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-            </svg>
-            Explore Map
-          </button>
-        )}
+            <circle cx="12" cy="12" r="10" />
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+          </svg>
+          Explore Map
+        </Link>
       </div>
 
       {/* Bottom watercolor animal parade */}

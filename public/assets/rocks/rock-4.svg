@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 190">
+  <!-- Broad angular flat-top cliff block -->
+  <path d="M20,134 L38,58 L122,32 L222,50 L244,78 L236,144 L164,162 L88,158 Z" fill="#5b5956"/>
+  <path d="M38,58 L122,32 L222,50 L206,76 L154,88 L72,82 Z" fill="#a4a29e"/>
+  <path d="M20,134 L38,58 L72,82 L88,158 Z" fill="#817f7b"/>
+  <path d="M72,82 L154,88 L164,162 L88,158 Z" fill="#706e6b"/>
+  <path d="M154,88 L206,76 L222,50 L244,78 L236,144 L164,162 Z" fill="#565451"/>
+  <path d="M206,76 L244,78 L236,144 L208,150 Z" fill="#666461"/>
+  <!-- Tapered edge highlights -->
+  <path d="M38,58 L73,80 L154,85 L205,74 L221,50 L223,54 L207,79 L154,91 L71,85 L37,62 Z" fill="#cbc9c4"/>
+  <path d="M152,88 L156,88 L164,160 L160,160 Z" fill="#b3b1ac"/>
+  <path d="M116,104 L120,104 L115,152 L111,152 Z" fill="#4b4947"/>
+  <path d="M188,92 L192,92 L187,146 L183,146 Z" fill="#464442"/>
+</svg>

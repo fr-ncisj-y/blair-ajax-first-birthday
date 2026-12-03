@@ -16,6 +16,7 @@
   --color-foreground: var(--ink-charcoal);
   --font-sans: var(--font-sans-clean), ui-sans-serif, system-ui, sans-serif;
   --font-serif-display: var(--font-display-serif), Georgia, serif;
+  --font-map: var(--font-map-serif), Georgia, serif;
   --font-script: var(--font-wild-script), cursive;
   --font-hand: var(--font-handwriting), cursive;
 }
@@ -268,6 +269,20 @@ body {
   animation: animalZebra 5.5s ease-in-out -0.4s infinite;
 }
 
+@keyframes portraitBreathe {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.015);
+  }
+}
+
+.animate-portrait-breathe {
+  animation: portraitBreathe 3.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-card-enter,
   .animate-text-enter,
@@ -275,6 +290,7 @@ body {
   .animate-foliage-enter,
   .animate-tap-hand,
   .animate-tap-ring,
+  .animate-portrait-breathe,
   .sway-a,
   .sway-b,
   .sway-c,

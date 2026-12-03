@@ -8,7 +8,6 @@ import {
   INVITATION_IMAGE_ASSETS,
 } from "@/data/assets";
 import type { InvitationConfig } from "@/data/invitation";
-import { SafariAdventureGame } from "./game/SafariAdventureGame";
 import { InvitationCard } from "./InvitationCard";
 
 type ExperiencePhase =
@@ -390,8 +389,6 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
   >({});
   const [hasTappedLeaf, setHasTappedLeaf] = useState(false);
   const [hintVisible, setHintVisible] = useState(false);
-  const [isExploring, setIsExploring] = useState(false);
-  const [hasMountedGame, setHasMountedGame] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const blobUrlRef = useRef<string | null>(null);
@@ -653,9 +650,7 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
 
   return (
     <div
-      className={`cotton-card relative h-full w-full overflow-hidden rounded-none [container-type:inline-size] transition-[width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:h-[min(92dvh,800px)] sm:rounded-[26px] sm:ring-1 sm:ring-[oklch(0.75_0.02_95/0.45)] ${
-        isExploring ? "sm:w-[min(760px,94vw)]" : "sm:w-[min(430px,90vw)]"
-      } ${
+      className={`cotton-card relative h-full w-full overflow-hidden rounded-none [container-type:inline-size] sm:h-[min(92dvh,800px)] sm:w-[min(430px,90vw)] sm:rounded-[26px] sm:ring-1 sm:ring-[oklch(0.75_0.02_95/0.45)] ${
         isBushBlurred || (phase === "clearing" && clearedClusterCount < totalClusters - 1)
           ? "bg-[var(--jungle-edge)] sm:bg-[var(--card-paper)]"
           : ""
@@ -679,11 +674,7 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
         <InvitationCard
           config={config}
           revealed={phase === "clearing" || phase === "entered"}
-          canExplore={phase === "entered" && !isExploring}
-          onExploreMap={() => {
-            setHasMountedGame(true);
-            setIsExploring(true);
-          }}
+          canExplore={phase === "entered"}
         />
       </div>
 
@@ -840,24 +831,6 @@ export function JungleExperience({ config }: { config: InvitationConfig }) {
               </p>
             </div>
           )}
-        </div>
-      )}
-
-      {/* 2D Jungle Adventure Map overlay */}
-      {hasMountedGame && (
-        <div
-          aria-hidden={!isExploring}
-          className={`absolute inset-0 z-[50] transition-[opacity,transform] duration-400 ease-out ${
-            isExploring
-              ? "pointer-events-auto scale-100 opacity-100"
-              : "pointer-events-none scale-[0.98] opacity-0"
-          }`}
-        >
-          <SafariAdventureGame
-            config={config}
-            isMuted={isMuted}
-            onExit={() => setIsExploring(false)}
-          />
         </div>
       )}
 

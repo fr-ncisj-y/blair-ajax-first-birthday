@@ -1,11 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Jost, La_Belle_Aurore, WindSong } from "next/font/google";
+import {
+  Cinzel,
+  IM_Fell_English,
+  Jost,
+  La_Belle_Aurore,
+  WindSong,
+} from "next/font/google";
 import "./globals.css";
 
 const cinzel = Cinzel({
   variable: "--font-display-serif",
   subsets: ["latin"],
   weight: ["400", "600", "700"],
+  display: "swap",
+});
+
+const imFellEnglish = IM_Fell_English({
+  variable: "--font-map-serif",
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -61,7 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cinzel.variable} ${windSong.variable} ${laBelleAurore.variable} ${jost.variable} h-full antialiased`}
+      className={`${cinzel.variable} ${imFellEnglish.variable} ${windSong.variable} ${laBelleAurore.variable} ${jost.variable} h-full antialiased`}
     >
       <body className="min-h-full w-full overflow-hidden font-sans">
         {children}

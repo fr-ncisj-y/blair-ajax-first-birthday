@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180">
+  <path d="M26,136 Q180,124 334,136 L334,158 Q180,146 26,158 Z" fill="rgba(20,42,48,0.34)"/>
+  <rect x="64" y="114" width="16" height="44" rx="4" fill="#5b3d22" stroke="#3c2613" stroke-width="2.5"/>
+  <rect x="172" y="106" width="16" height="46" rx="4" fill="#5b3d22" stroke="#3c2613" stroke-width="2.5"/>
+  <rect x="280" y="114" width="16" height="44" rx="4" fill="#5b3d22" stroke="#3c2613" stroke-width="2.5"/>
+
+  <!-- Back posts & beams -->
+  <rect x="24" y="24" width="16" height="64" rx="4" fill="#8b5e36" stroke="#3c2613" stroke-width="2.5"/>
+  <rect x="124" y="18" width="14" height="62" rx="4" fill="#8b5e36" stroke="#3c2613" stroke-width="2.5"/>
+  <rect x="222" y="18" width="14" height="62" rx="4" fill="#8b5e36" stroke="#3c2613" stroke-width="2.5"/>
+  <rect x="320" y="24" width="16" height="64" rx="4" fill="#8b5e36" stroke="#3c2613" stroke-width="2.5"/>
+  <ellipse cx="32" cy="24" rx="8" ry="3.5" fill="#b78552" stroke="#3c2613" stroke-width="2.2"/>
+  <ellipse cx="131" cy="18" rx="7" ry="3" fill="#b78552" stroke="#3c2613" stroke-width="2.2"/>
+  <ellipse cx="229" cy="18" rx="7" ry="3" fill="#b78552" stroke="#3c2613" stroke-width="2.2"/>
+  <ellipse cx="328" cy="24" rx="8" ry="3.5" fill="#b78552" stroke="#3c2613" stroke-width="2.2"/>
+  <path d="M24,38 Q180,26 336,38 L336,49 Q180,37 24,49 Z" fill="#a87646" stroke="#3c2613" stroke-width="2.2"/>
+  <path d="M24,58 Q180,46 336,58 L336,66 Q180,54 24,66 Z" fill="#926338" stroke="#3c2613" stroke-width="2.2"/>
+
+  <!-- Side stringer beam -->
+  <path d="M18,120 Q180,98 342,120 L342,134 Q180,112 18,134 Z" fill="#6b4727" stroke="#3c2613" stroke-width="2.5"/>
+
+  <!-- Wooden planks -->
+  <path d="M14,84 L38,81 L44,124 L18,127 Z" fill="#c3925c" stroke="#3c2613" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M40,81 L64,78 L70,120 L46,123 Z" fill="#b7844e" stroke="#3c2613" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M66,78 L90,75 L96,117 L72,120 Z" fill="#ca9a64" stroke="#3c2613" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M92,75 L116,73 L122,115 L98,117 Z" fill="#b98650" stroke="#3c2613" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M118,73 L142,71 L148,113 L124,115 Z" fill="#c6955e" stroke="#3c2613" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M144,71 L168,70 L174,112 L150,113 Z" fill="#b4814b" stroke="#3c2613" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M170,70 L194,70 L198,112 L174,112 Z" fill="#cb9b65" stroke="#3c2613" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M196,70 L220,71 L224,113 L200,112 Z" fill="#b98650" stroke="#3c2613" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M222,71 L246,73 L250,115 L226,113 Z" fill="#c5945d" stroke="#3c2613" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M248,73 L272,75 L276,117 L252,115 Z" fill="#b6834d" stroke="#3c2613" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M274,75 L298,78 L302,120 L278,117 Z" fill="#ca9a64" stroke="#3c2613" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M300,78 L324,81 L328,123 L304,120 Z" fill="#b98650" stroke="#3c2613" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M326,81 L348,84 L344,127 L330,124 Z" fill="#c3925c" stroke="#3c2613" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

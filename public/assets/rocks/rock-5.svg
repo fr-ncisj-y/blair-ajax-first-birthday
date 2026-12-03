@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200">
+  <!-- Twin leaning boulders huddled together -->
+  <path d="M18,162 L32,84 L74,28 L120,46 L142,108 L136,168 L52,174 Z" fill="#605e5b"/>
+  <path d="M32,84 L74,28 L114,48 L96,94 L58,114 Z" fill="#9c9a96"/>
+  <path d="M18,162 L32,84 L58,114 L96,94 L98,170 L52,174 Z" fill="#82807c"/>
+  <path d="M73,30 L98,94 L99,168 L95,168 L94,94 L71,32 Z" fill="#c5c3be"/>
+  <!-- Front overlapping boulder -->
+  <path d="M98,172 L106,104 L148,70 L200,92 L220,148 L194,178 L128,180 Z" fill="#565451"/>
+  <path d="M106,104 L148,70 L194,92 L176,124 L132,128 Z" fill="#a2a09c"/>
+  <path d="M98,172 L106,104 L132,128 L142,178 Z" fill="#7c7a76"/>
+  <path d="M148,72 L178,124 L195,176 L191,176 L174,124 L145,74 Z" fill="#c9c7c2"/>
+  <path d="M106,104 L132,125 L176,122 L176,127 L131,130 L105,108 Z" fill="#c9c7c2"/>
+</svg>

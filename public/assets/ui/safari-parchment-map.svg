@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 620" preserveAspectRatio="none">
+  <!-- Drop shadow silhouette -->
+  <path d="M22,22 L118,16 L132,26 L146,15 L290,18 L306,25 L318,16 L418,22 L424,132 L414,146 L425,162 L420,388 L412,402 L424,418 L416,596 L310,602 L296,592 L282,603 L142,600 L128,592 L116,603 L20,596 L15,436 L25,422 L14,406 L18,186 L26,172 L15,158 Z"
+        fill="#100c06" fill-opacity="0.45"/>
+
+  <!-- Aged weathered deckled parchment base -->
+  <path d="M20,16 L116,11 L130,21 L144,10 L288,13 L304,20 L316,11 L416,17 L421,128 L411,142 L422,158 L417,384 L409,398 L421,414 L413,592 L308,598 L294,588 L280,599 L140,596 L126,588 L114,599 L18,592 L13,432 L23,418 L12,402 L16,182 L24,168 L13,154 Z"
+        fill="#e7cf9e" stroke="#6c4926" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+
+  <!-- Warm toasted layered paper face -->
+  <path d="M26,22 L410,23 L414,586 L24,586 Z" fill="#f1dfb7"/>
+  <path d="M33,29 L403,30 L407,578 L31,578 Z" fill="#f7ebd0"/>
+
+  <!-- Soft map fold creases -->
+  <path d="M220,24 L220,584" fill="none" stroke="#b08c56" stroke-opacity="0.34" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <path d="M28,210 L408,210" fill="none" stroke="#b08c56" stroke-opacity="0.28" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <path d="M28,425 L408,425" fill="none" stroke="#b08c56" stroke-opacity="0.28" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+
+  <!-- Subtle cartographer dashed route lines -->
+  <path d="M44,82 Q135,54 210,118 T388,108" fill="none" stroke="#a27a44" stroke-opacity="0.32" stroke-width="1.8" stroke-dasharray="6,6" vector-effect="non-scaling-stroke"/>
+  <path d="M44,530 Q140,492 240,540 T395,505" fill="none" stroke="#a27a44" stroke-opacity="0.32" stroke-width="1.8" stroke-dasharray="6,6" vector-effect="non-scaling-stroke"/>
+
+  <!-- Classic double-line explorer map border -->
+  <path d="M34,30 L406,30 L406,576 L34,576 Z" fill="none" stroke="#7d562d" stroke-opacity="0.72" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  <path d="M40,36 L400,36 L400,570 L40,570 Z" fill="none" stroke="#9e7442" stroke-opacity="0.52" stroke-width="1" vector-effect="non-scaling-stroke"/>
+
+  <!-- Corner map brackets -->
+  <path d="M34,54 L56,54 L56,30" fill="none" stroke="#6c4926" stroke-opacity="0.78" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+  <path d="M384,30 L384,54 L406,54" fill="none" stroke="#6c4926" stroke-opacity="0.78" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+  <path d="M34,552 L56,552 L56,576" fill="none" stroke="#6c4926" stroke-opacity="0.78" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+  <path d="M384,576 L384,552 L406,552" fill="none" stroke="#6c4926" stroke-opacity="0.78" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+
+  <!-- Subtle aged tea-stain spots -->
+  <ellipse cx="64" cy="542" rx="34" ry="20" fill="#c39858" fill-opacity="0.22"/>
+  <ellipse cx="378" cy="64" rx="28" ry="18" fill="#c39858" fill-opacity="0.18"/>
+</svg>

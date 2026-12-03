@@ -27,4 +27,68 @@ export const BG_MUSIC_SRC = "/audio/bg-music.mp3";
 export const EXPLORER_SPRITE_SHEETS = {
   walk: "/assets/sprites/explorer-walk.png",
   actions: "/assets/sprites/explorer-actions.png",
+  safariCar: "/assets/sprites/explorer-safari-car.png",
+  safariCarParked: "/assets/sprites/safari-car-parked.png",
+  blairPortrait: "/assets/sprites/blair-portrait.webp",
+  blairPortraitBlink: "/assets/sprites/blair-portrait-blink.webp",
 } as const;
+
+export const SAFARI_COMPANION_DOGS = {
+  dog1: {
+    sleeping: "/assets/sprites/dogs/dog-1-sleeping.png",
+    wokeUp: "/assets/sprites/dogs/dog-1-woke-up.png",
+    playingCheerful: "/assets/sprites/dogs/dog-1-playing-cheerful.png",
+    walk: "/assets/sprites/dogs/dog-1-walk.png",
+  },
+  dog2: {
+    sleeping: "/assets/sprites/dogs/dog-2-sleeping.png",
+    wokeUp: "/assets/sprites/dogs/dog-2-woke-up.png",
+    playingCheerful: "/assets/sprites/dogs/dog-2-playing-cheerful.png",
+    walk: "/assets/sprites/dogs/dog-2-walk.png",
+  },
+} as const;
+
+export const SAFARI_TERRAIN_TEXTURES = {
+  grass: "/assets/textures/safari-grass.webp",
+  dirt: "/assets/textures/safari-dirt.webp",
+  water: "/assets/textures/safari-water.webp",
+  cliff: "/assets/textures/safari-cliff.webp",
+  puddle: "/assets/textures/safari-puddle.webp",
+} as const;
+
+export const SAFARI_ROCK_ASSETS = [
+  "/assets/rocks/rock-1.svg",
+  "/assets/rocks/rock-2.svg",
+  "/assets/rocks/rock-3.svg",
+  "/assets/rocks/rock-4.svg",
+  "/assets/rocks/rock-5.svg",
+  "/assets/rocks/rock-6.svg",
+  "/assets/rocks/rock-7.svg",
+  "/assets/rocks/rock-8.svg",
+] as const;
+
+export const SAFARI_LANDMARK_ASSETS = {
+  bridgeDeck: "/assets/landmarks/wooden-bridge-deck.svg",
+  bridgeRail: "/assets/landmarks/wooden-bridge-rail.svg",
+  memoryLaneSign: "/assets/landmarks/memory-lane-sign.svg",
+  memoryLane2Sign: "/assets/landmarks/memory-lane-2-sign.svg",
+  memoryInfoBoard: "/assets/landmarks/memory-info-board.svg",
+  memoryInfoBoard2: "/assets/landmarks/memory-info-board-2.svg",
+  alligatorRight: "/assets/landmarks/alligator-right.webp",
+  alligatorLeft: "/assets/landmarks/alligator-left.webp",
+} as const;
+
+export const SAFARI_UI_ASSETS = {
+  woodenDialogueBoard: "/assets/ui/wooden-dialogue-board.svg",
+  parchmentMap: "/assets/ui/safari-parchment-map.svg",
+  compassRose: "/assets/landmarks/compass-rose.webp",
+} as const;
+
+export const SAFARI_TREE_ASSETS = [
+  "/assets/trees/tree-1.webp",
+  "/assets/trees/tree-2.webp",
+  "/assets/trees/tree-3.webp",
+  "/assets/trees/tree-4.webp",
+  "/assets/trees/tree-5.webp",
+  "/assets/trees/tree-6.webp",
+] as const;

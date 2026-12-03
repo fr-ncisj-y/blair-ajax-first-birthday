@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220">
+  <!-- Chunky upright monolith rock + small pebble -->
+  <path d="M44,188 L40,84 L68,26 L124,34 L156,84 L148,186 L98,198 Z" fill="#5c5a57"/>
+  <path d="M42,82 L68,26 L124,34 L138,68 L98,84 L58,86 Z" fill="#a4a29e"/>
+  <path d="M44,188 L40,84 L58,86 L98,84 L96,196 Z" fill="#817f7b"/>
+  <path d="M98,84 L138,68 L156,84 L148,186 L96,196 Z" fill="#5f5d5a"/>
+  <!-- Natural tapered stone cleft -->
+  <path d="M72,96 L79,98 L77,178 L69,176 Z" fill="#4f4d4a"/>
+  <path d="M58,83 L98,81 L136,65 L138,70 L98,87 L58,88 Z" fill="#cbc9c4"/>
+  <path d="M96,84 L100,84 L98,194 L94,194 Z" fill="#b6b4af"/>
+  <!-- Small faceted pebble -->
+  <path d="M138,184 L148,170 L170,170 L184,182 L178,194 L150,196 Z" fill="#63615e"/>
+  <path d="M142,178 L150,170 L170,170 L178,178 L164,184 L146,184 Z" fill="#9c9a96"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <!-- Tall peaked boulder + companion stone -->
+  <path d="M32,184 L48,108 L90,30 L132,38 L178,124 L172,184 L106,196 Z" fill="#5e5c59"/>
+  <path d="M32,184 L48,108 L90,30 L116,86 L98,144 L106,196 Z" fill="#8b8985"/>
+  <path d="M48,108 L90,30 L126,42 L116,86 L86,116 Z" fill="#a2a09c"/>
+  <path d="M116,86 L132,38 L178,124 L172,184 L106,196 L98,144 Z" fill="#6b6966"/>
+  <path d="M138,94 L178,124 L172,184 L132,188 Z" fill="#52504d"/>
+  <path d="M89,32 L119,86 L101,144 L107,194 L103,194 L95,144 L113,86 L87,34 Z" fill="#c7c5c0"/>
+  <path d="M66,122 L84,158 L79,160 L63,124 Z" fill="#52504d"/>
+  <!-- Small companion boulder -->
+  <path d="M134,176 L146,152 L178,146 L202,162 L198,190 L162,196 L138,188 Z" fill="#63615e"/>
+  <path d="M138,168 L148,152 L178,146 L194,158 L178,174 L148,176 Z" fill="#9c9a96"/>
+  <path d="M140,170 L176,172 L194,158 L196,162 L178,177 L142,174 Z" fill="#c5c3be"/>
+</svg>
